@@ -17,6 +17,7 @@ class VehicleBase(BaseModel):
     status: VehicleStatus = "active"
     odometer: float = Field(ge=0)
     card_identifier: str | None = Field(default=None, max_length=100)
+    institution_id: int | None = None
 
 
 class VehicleCreate(VehicleBase):
@@ -33,6 +34,7 @@ class VehicleUpdate(BaseModel):
     status: VehicleStatus | None = None
     odometer: float | None = Field(default=None, ge=0)
     card_identifier: str | None = Field(default=None, max_length=100)
+    institution_id: int | None = None
 
 
 class VehicleOut(VehicleBase):

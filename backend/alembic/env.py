@@ -5,7 +5,19 @@ from alembic import context
 from sqlalchemy import engine_from_config, pool
 
 from app.db.base import Base
-from app.models import audit_log, fraud_alert, fuel_policy, fuel_transaction, station, user, vehicle  # noqa: F401
+from app.models import (
+    audit_log,
+    export_job,
+    fraud_alert,
+    fuel_policy,
+    fuel_transaction,
+    institution,
+    receipt,
+    security_event,
+    station,
+    user,
+    vehicle,
+)  # noqa: F401
 
 config = context.config
 

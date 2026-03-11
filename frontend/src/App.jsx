@@ -4,7 +4,10 @@ import { getCurrentUser } from "./api";
 import Layout from "./components/Layout";
 import AuditLogsPage from "./pages/AuditLogsPage";
 import DashboardPage from "./pages/DashboardPage";
+import InstitucionesPage from "./pages/InstitucionesPage";
 import LoginPage from "./pages/LoginPage";
+import MonitoreoPage from "./pages/MonitoreoPage";
+import NacionalPage from "./pages/NacionalPage";
 import StationsPage from "./pages/StationsPage";
 import TransactionsPage from "./pages/TransactionsPage";
 import VehiclesPage from "./pages/VehiclesPage";
@@ -40,7 +43,7 @@ function AppShell() {
   if (!currentUser) {
     return (
       <div className="card">
-        <p>Loading session...</p>
+        <p>Cargando sesión...</p>
       </div>
     );
   }
@@ -53,6 +56,9 @@ function AppShell() {
         <Route path="/stations" element={<StationsPage currentUser={currentUser} />} />
         <Route path="/transactions" element={<TransactionsPage currentUser={currentUser} />} />
         <Route path="/audit-logs" element={<AuditLogsPage currentUser={currentUser} />} />
+        <Route path="/instituciones" element={<InstitucionesPage currentUser={currentUser} />} />
+        <Route path="/nacional" element={<NacionalPage currentUser={currentUser} />} />
+        <Route path="/operacion/monitoreo" element={<MonitoreoPage currentUser={currentUser} />} />
       </Routes>
     </Layout>
   );

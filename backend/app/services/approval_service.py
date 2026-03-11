@@ -170,6 +170,19 @@ def evaluate_request(
     if previous_tx and payload["odometer"] < previous_tx.odometer:
         fraud_flags.append(RC_ODOMETER_REGRESSION)
 
+    fraud_alert_candidates, fraud_rule_codes = fraud_service_module.evaluate_synchronous(
+        db,
+        vehicle_id=payload["vehicle_id"],
+        station_id=payload["station_id"],
+        liters=payload["liters"],
+        price_per_liter=payload["price_per_liter"],
+        odometer=payload["odometer"],
+        transaction_time=payload["transaction_time"],
+    )
+    if fraud_alert_candidates:
+        fraud_flags.extend(fraud_rule_codes)
+    fraud_flags = sorted(set(fraud_flags))
+
     rejection_codes = {
         RC_VEHICLE_NOT_ACTIVE,
         RC_STATION_NOT_ACTIVE,

@@ -47,7 +47,7 @@ export async function login(email, password) {
   });
 
   if (!response.ok) {
-    throw new Error("Invalid credentials");
+    throw new Error("Credenciales inválidas");
   }
 
   return response.json();

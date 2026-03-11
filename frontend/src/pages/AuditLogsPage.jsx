@@ -26,8 +26,8 @@ export default function AuditLogsPage({ currentUser }) {
   if (!isAdmin) {
     return (
       <div className="card">
-        <h2>Audit Logs</h2>
-        <p className="error">Admin access required.</p>
+        <h2>Bitácora de auditoría</h2>
+        <p className="error">Solo administradores pueden acceder.</p>
       </div>
     );
   }
@@ -37,19 +37,19 @@ export default function AuditLogsPage({ currentUser }) {
 
   return (
     <div>
-      <h2>Audit Logs</h2>
+      <h2>Bitácora de auditoría</h2>
       {error && <div className="error card">{error}</div>}
       <div className="card">
-        <h3>Log list</h3>
+        <h3>Listado de eventos</h3>
         <div className="filters-row">
           <select value={entityType} onChange={(e) => setEntityType(e.target.value)}>
-            <option value="all">All entity_type</option>
+            <option value="all">Todos los tipos</option>
             {entityOptions.map((opt) => (
               <option key={opt} value={opt}>{opt}</option>
             ))}
           </select>
           <select value={action} onChange={(e) => setAction(e.target.value)}>
-            <option value="all">All action</option>
+            <option value="all">Todas las acciones</option>
             {actionOptions.map((opt) => (
               <option key={opt} value={opt}>{opt}</option>
             ))}
@@ -58,11 +58,11 @@ export default function AuditLogsPage({ currentUser }) {
         <table>
           <thead>
             <tr>
-              <th>entity_type</th>
-              <th>entity_id</th>
-              <th>action</th>
-              <th>actor_user_id</th>
-              <th>created_at</th>
+              <th>Entidad</th>
+              <th>ID entidad</th>
+              <th>Acción</th>
+              <th>Usuario actor</th>
+              <th>Fecha</th>
             </tr>
           </thead>
           <tbody>
@@ -72,7 +72,7 @@ export default function AuditLogsPage({ currentUser }) {
                 <td>{log.entity_id}</td>
                 <td>{log.action}</td>
                 <td>{log.actor_user_id ?? "-"}</td>
-                <td>{new Date(log.created_at).toLocaleString()}</td>
+                <td>{new Date(log.created_at).toLocaleString("es-DO", { timeZone: "America/Santo_Domingo" })}</td>
               </tr>
             ))}
           </tbody>

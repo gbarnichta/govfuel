@@ -12,6 +12,7 @@ class FuelStationBase(BaseModel):
     gps_lat: float = Field(ge=-90, le=90)
     gps_lon: float = Field(ge=-180, le=180)
     is_active: bool = True
+    institution_id: int | None = None
 
 
 class FuelStationCreate(FuelStationBase):
@@ -27,6 +28,7 @@ class FuelStationUpdate(BaseModel):
     gps_lat: float | None = Field(default=None, ge=-90, le=90)
     gps_lon: float | None = Field(default=None, ge=-180, le=180)
     is_active: bool | None = None
+    institution_id: int | None = None
 
 
 class FuelStationOut(FuelStationBase):

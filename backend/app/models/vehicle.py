@@ -13,6 +13,7 @@ class Vehicle(Base):
     plate_number: Mapped[str] = mapped_column(String(50), unique=True, index=True)
     model: Mapped[str] = mapped_column(String(255))
     user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    institution_id: Mapped[int | None] = mapped_column(ForeignKey("institutions.id"), nullable=True, index=True)
     vin: Mapped[str | None] = mapped_column(String(64), unique=True, nullable=True)
     agency_name: Mapped[str] = mapped_column(String(255))
     driver_name: Mapped[str] = mapped_column(String(255))

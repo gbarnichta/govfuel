@@ -24,17 +24,17 @@ export default function LoginPage() {
   return (
     <div className="login-wrap">
       <form onSubmit={handleSubmit} className="card">
-        <h2>GovFuel Login</h2>
-        <p>Use demo credentials prefilled below.</p>
-        <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" />
+        <h2>Ingreso a GovFuel</h2>
+        <p>Use las credenciales de demostración precargadas.</p>
+        <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Correo" />
         <input
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          placeholder="Password"
+          placeholder="Contraseña"
         />
         {error && <div className="error">{error}</div>}
-        <button type="submit">Sign in</button>
+        <button type="submit">Entrar</button>
       </form>
     </div>
   );

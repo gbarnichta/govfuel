@@ -10,12 +10,14 @@ class UserBase(BaseModel):
 
 class UserCreate(UserBase):
     password: str
+    institution_id: int | None = None
     is_admin: bool = False
     is_fraud_reviewer: bool = False
 
 
 class UserOut(UserBase):
     id: int
+    institution_id: int | None
     is_active: bool
     is_admin: bool
     is_fraud_reviewer: bool

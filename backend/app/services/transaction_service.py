@@ -120,6 +120,7 @@ def create_transaction(db: Session, payload: FuelTransactionCreate, actor: User,
     tx = FuelTransaction(
         **payload.model_dump(),
         total_amount=payload.liters * payload.price_per_liter,
+        institution_id=vehicle.institution_id or actor.institution_id,
         user_id=actor.id,
         created_by_user_id=actor.id,
     )

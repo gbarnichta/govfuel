@@ -3,6 +3,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator
 
+from app.schemas.receipt import ReceiptOut
+
 
 TransactionStatus = Literal["pending", "approved", "rejected", "reversed"]
 
@@ -53,6 +55,7 @@ class FuelTransactionOut(BaseModel):
     transaction_uid: str
     vehicle_id: int
     station_id: int
+    institution_id: int | None
     liters: float
     price_per_liter: float
     total_amount: float
@@ -69,6 +72,7 @@ class FuelTransactionOut(BaseModel):
     created_at: datetime
     updated_at: datetime
     deleted_at: datetime | None
+    receipts: list[ReceiptOut] = []
 
     class Config:
         from_attributes = True

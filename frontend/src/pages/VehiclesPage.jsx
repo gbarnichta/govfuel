@@ -93,7 +93,7 @@ export default function VehiclesPage({ currentUser }) {
   };
 
   const remove = async (id) => {
-    if (!window.confirm("Delete this vehicle?")) return;
+    if (!window.confirm("¿Eliminar este vehículo?")) return;
     setError("");
     try {
       await apiRequest(`/vehicles/${id}`, { method: "DELETE" });
@@ -106,32 +106,32 @@ export default function VehiclesPage({ currentUser }) {
 
   return (
     <div>
-      <h2>Vehicles</h2>
+      <h2>Vehículos</h2>
 
       {isAdmin && (
         <form className="card" onSubmit={submit}>
-          <h3>{editingId ? "Edit vehicle" : "Create vehicle"}</h3>
+          <h3>{editingId ? "Editar vehículo" : "Crear vehículo"}</h3>
           <div className="grid-2">
-            <input value={form.plate_number} onChange={(e) => setField("plate_number", e.target.value)} placeholder="Plate number" required />
-            <input value={form.vin} onChange={(e) => setField("vin", e.target.value)} placeholder="VIN (optional)" />
-            <input value={form.agency_name} onChange={(e) => setField("agency_name", e.target.value)} placeholder="Agency name" required />
-            <input value={form.driver_name} onChange={(e) => setField("driver_name", e.target.value)} placeholder="Driver name" required />
-            <input value={form.fuel_type} onChange={(e) => setField("fuel_type", e.target.value)} placeholder="Fuel type" required />
-            <input type="number" step="0.01" value={form.tank_capacity_liters} onChange={(e) => setField("tank_capacity_liters", e.target.value)} placeholder="Tank capacity liters" required />
+            <input value={form.plate_number} onChange={(e) => setField("plate_number", e.target.value)} placeholder="Placa" required />
+            <input value={form.vin} onChange={(e) => setField("vin", e.target.value)} placeholder="VIN (opcional)" />
+            <input value={form.agency_name} onChange={(e) => setField("agency_name", e.target.value)} placeholder="Institución" required />
+            <input value={form.driver_name} onChange={(e) => setField("driver_name", e.target.value)} placeholder="Conductor" required />
+            <input value={form.fuel_type} onChange={(e) => setField("fuel_type", e.target.value)} placeholder="Tipo de combustible" required />
+            <input type="number" step="0.01" value={form.tank_capacity_liters} onChange={(e) => setField("tank_capacity_liters", e.target.value)} placeholder="Capacidad de tanque (litros)" required />
             <select value={form.status} onChange={(e) => setField("status", e.target.value)}>
-              <option value="active">active</option>
-              <option value="suspended">suspended</option>
-              <option value="retired">retired</option>
+              <option value="active">activo</option>
+              <option value="suspended">suspendido</option>
+              <option value="retired">retirado</option>
             </select>
-            <input type="number" step="0.01" value={form.odometer} onChange={(e) => setField("odometer", e.target.value)} placeholder="Odometer" required />
-            <input value={form.card_identifier} onChange={(e) => setField("card_identifier", e.target.value)} placeholder="Card identifier (optional)" />
+            <input type="number" step="0.01" value={form.odometer} onChange={(e) => setField("odometer", e.target.value)} placeholder="Odómetro" required />
+            <input value={form.card_identifier} onChange={(e) => setField("card_identifier", e.target.value)} placeholder="Identificador de tarjeta (opcional)" />
           </div>
           {error && <div className="error">{error}</div>}
           <div className="actions-row">
-            <button type="submit">{editingId ? "Update" : "Create"}</button>
+            <button type="submit">{editingId ? "Actualizar" : "Crear"}</button>
             {editingId && (
               <button type="button" className="btn-secondary" onClick={resetForm}>
-                Cancel
+                Cancelar
               </button>
             )}
           </div>
@@ -141,26 +141,26 @@ export default function VehiclesPage({ currentUser }) {
       {!isAdmin && error && <div className="error card">{error}</div>}
 
       <div className="card">
-        <h3>Vehicle list</h3>
+        <h3>Listado de vehículos</h3>
         <div className="filters-row">
-          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search by plate_number" />
+          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar por placa" />
           <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
-            <option value="all">All statuses</option>
-            <option value="active">active</option>
-            <option value="suspended">suspended</option>
-            <option value="retired">retired</option>
+            <option value="all">Todos los estados</option>
+            <option value="active">activo</option>
+            <option value="suspended">suspendido</option>
+            <option value="retired">retirado</option>
           </select>
         </div>
         <table>
           <thead>
             <tr>
-              <th>plate_number</th>
-              <th>driver_name</th>
-              <th>fuel_type</th>
-              <th>tank_capacity_liters</th>
-              <th>status</th>
-              <th>odometer</th>
-              {isAdmin && <th>actions</th>}
+              <th>Placa</th>
+              <th>Conductor</th>
+              <th>Combustible</th>
+              <th>Capacidad (L)</th>
+              <th>Estado</th>
+              <th>Odómetro</th>
+              {isAdmin && <th>Acciones</th>}
             </tr>
           </thead>
           <tbody>
@@ -175,8 +175,8 @@ export default function VehiclesPage({ currentUser }) {
                 {isAdmin && (
                   <td>
                     <div className="actions-row">
-                      <button className="btn-secondary" onClick={() => startEdit(v)}>Edit</button>
-                      <button className="btn-danger" onClick={() => remove(v.id)}>Delete</button>
+                      <button className="btn-secondary" onClick={() => startEdit(v)}>Editar</button>
+                      <button className="btn-danger" onClick={() => remove(v.id)}>Eliminar</button>
                     </div>
                   </td>
                 )}

@@ -53,6 +53,7 @@ def create_vehicle(db: Session, payload: VehicleCreate, actor: User, request_id:
     data = payload.model_dump()
     data["model"] = f"{payload.agency_name} / {payload.fuel_type}"
     data["user_id"] = actor.id
+    data["institution_id"] = payload.institution_id or actor.institution_id
     vehicle = Vehicle(**data)
     db.add(vehicle)
     db.flush()

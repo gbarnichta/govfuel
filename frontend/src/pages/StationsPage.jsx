@@ -96,7 +96,7 @@ export default function StationsPage({ currentUser }) {
   };
 
   const remove = async (id) => {
-    if (!window.confirm("Delete this station?")) return;
+    if (!window.confirm("¿Eliminar esta estación?")) return;
     setError("");
     try {
       await apiRequest(`/stations/${id}`, { method: "DELETE" });
@@ -109,30 +109,30 @@ export default function StationsPage({ currentUser }) {
 
   return (
     <div>
-      <h2>Stations</h2>
+      <h2>Estaciones</h2>
 
       {isAdmin && (
         <form className="card" onSubmit={submit}>
-          <h3>{editingId ? "Edit station" : "Create station"}</h3>
+          <h3>{editingId ? "Editar estación" : "Crear estación"}</h3>
           <div className="grid-2">
-            <input value={form.station_code} onChange={(e) => setField("station_code", e.target.value)} placeholder="Station code" required />
-            <input value={form.station_name} onChange={(e) => setField("station_name", e.target.value)} placeholder="Station name" required />
-            <input value={form.brand} onChange={(e) => setField("brand", e.target.value)} placeholder="Brand" required />
-            <input value={form.region} onChange={(e) => setField("region", e.target.value)} placeholder="Region" required />
-            <input value={form.address} onChange={(e) => setField("address", e.target.value)} placeholder="Address" required />
+            <input value={form.station_code} onChange={(e) => setField("station_code", e.target.value)} placeholder="Código de estación" required />
+            <input value={form.station_name} onChange={(e) => setField("station_name", e.target.value)} placeholder="Nombre de estación" required />
+            <input value={form.brand} onChange={(e) => setField("brand", e.target.value)} placeholder="Marca" required />
+            <input value={form.region} onChange={(e) => setField("region", e.target.value)} placeholder="Región" required />
+            <input value={form.address} onChange={(e) => setField("address", e.target.value)} placeholder="Dirección" required />
             <select value={String(form.is_active)} onChange={(e) => setField("is_active", e.target.value === "true")}>
-              <option value="true">Active</option>
-              <option value="false">Inactive</option>
+              <option value="true">Activa</option>
+              <option value="false">Inactiva</option>
             </select>
-            <input type="number" step="0.000001" value={form.gps_lat} onChange={(e) => setField("gps_lat", e.target.value)} placeholder="GPS lat" required />
-            <input type="number" step="0.000001" value={form.gps_lon} onChange={(e) => setField("gps_lon", e.target.value)} placeholder="GPS lon" required />
+            <input type="number" step="0.000001" value={form.gps_lat} onChange={(e) => setField("gps_lat", e.target.value)} placeholder="GPS latitud" required />
+            <input type="number" step="0.000001" value={form.gps_lon} onChange={(e) => setField("gps_lon", e.target.value)} placeholder="GPS longitud" required />
           </div>
           {error && <div className="error">{error}</div>}
           <div className="actions-row">
-            <button type="submit">{editingId ? "Update" : "Create"}</button>
+            <button type="submit">{editingId ? "Actualizar" : "Crear"}</button>
             {editingId && (
               <button type="button" className="btn-secondary" onClick={resetForm}>
-                Cancel
+                Cancelar
               </button>
             )}
           </div>
@@ -142,24 +142,24 @@ export default function StationsPage({ currentUser }) {
       {!isAdmin && error && <div className="error card">{error}</div>}
 
       <div className="card">
-        <h3>Station list</h3>
+        <h3>Listado de estaciones</h3>
         <div className="filters-row">
-          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search by station_name or station_code" />
+          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar por nombre o código" />
           <select value={activeFilter} onChange={(e) => setActiveFilter(e.target.value)}>
-            <option value="all">All</option>
-            <option value="active">Active</option>
-            <option value="inactive">Inactive</option>
+            <option value="all">Todas</option>
+            <option value="active">Activas</option>
+            <option value="inactive">Inactivas</option>
           </select>
         </div>
         <table>
           <thead>
             <tr>
-              <th>station_code</th>
-              <th>station_name</th>
-              <th>brand</th>
-              <th>region</th>
-              <th>is_active</th>
-              {isAdmin && <th>actions</th>}
+              <th>Código</th>
+              <th>Nombre</th>
+              <th>Marca</th>
+              <th>Región</th>
+              <th>Activa</th>
+              {isAdmin && <th>Acciones</th>}
             </tr>
           </thead>
           <tbody>
@@ -169,12 +169,12 @@ export default function StationsPage({ currentUser }) {
                 <td>{s.station_name}</td>
                 <td>{s.brand}</td>
                 <td>{s.region}</td>
-                <td>{s.is_active ? "true" : "false"}</td>
+                <td>{s.is_active ? "Sí" : "No"}</td>
                 {isAdmin && (
                   <td>
                     <div className="actions-row">
-                      <button className="btn-secondary" onClick={() => startEdit(s)}>Edit</button>
-                      <button className="btn-danger" onClick={() => remove(s.id)}>Delete</button>
+                      <button className="btn-secondary" onClick={() => startEdit(s)}>Editar</button>
+                      <button className="btn-danger" onClick={() => remove(s.id)}>Eliminar</button>
                     </div>
                   </td>
                 )}

@@ -50,6 +50,7 @@ def create_station(db: Session, payload: FuelStationCreate, actor: User, request
     data = payload.model_dump()
     data["name"] = payload.station_name
     data["location"] = payload.address
+    data["institution_id"] = payload.institution_id or actor.institution_id
     station = FuelStation(**data)
     db.add(station)
     db.flush()
